@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The equity tax gap — employee vs. contractor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1F2A24;
+    --evergreen:#2F5D50;
+    --evergreen-light:#4A7D6D;
+    --stone:#D8D2C4;
+    --stone-light:#EFEBE2;
+    --paper:#FAF9F5;
+    --gap-accent:#C1622E;
+    --gap-accent-light:#F3E2D5;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Heebo',sans-serif;
+    line-height:1.55;
+    padding:0 16px;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:40px 0 64px;}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--evergreen);
+    font-weight:600;
+    margin:0 0 10px;
+  }
+  h1{
+    font-family:'Frank Ruhl Libre',serif;
+    font-weight:700;
+    font-size:clamp(26px,5vw,36px);
+    line-height:1.15;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+  .lede{
+    font-size:16px;
+    color:#48534B;
+    max-width:56ch;
+    margin:0 0 32px;
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--stone);
+    border-radius:14px;
+    padding:26px;
+    margin-bottom:20px;
+  }
+  .card h2{
+    font-family:'Frank Ruhl Libre',serif;
+    font-size:17px;
+    font-weight:500;
+    margin:0 0 18px;
+    color:var(--evergreen);
+  }
+  .field{margin-bottom:18px;}
+  .field:last-child{margin-bottom:0;}
+  label{
+    display:block;
+    font-size:14px;
+    font-weight:500;
+    margin-bottom:6px;
+    color:var(--ink);
+  }
+  label .hint{display:block;font-weight:400;color:#7A8279;font-size:12.5px;margin-top:2px;}
+  input[type="text"]{
+    width:100%;
+    font-family:'Heebo',sans-serif;
+    font-size:16px;
+    padding:11px 12px;
+    border:1px solid var(--stone);
+    border-radius:8px;
+    background:var(--stone-light);
+    color:var(--ink);
+  }
+  input[type="text"]:focus{
+    outline:2px solid var(--evergreen-light);
+    outline-offset:1px;
+    background:#fff;
+  }
+  .result{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:14px;
+    padding:30px 26px;
+    text-align:center;
+  }
+  .result .gap-label{
+    font-size:13px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--stone);
+    margin-bottom:10px;
+  }
+  .result .gap-number{
+    font-family:'Frank Ruhl Libre',serif;
+    font-weight:700;
+    font-size:clamp(38px,9vw,52px);
+    color:var(--gap-accent-light);
+    line-height:1;
+    margin-bottom:6px;
+  }
+  .result .gap-sub{
+    font-size:13.5px;
+    color:var(--stone);
+    max-width:40ch;
+    margin:0 auto;
+  }
+  .breakdown{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-top:24px;
+    text-align:left;
+  }
+  .breakdown .col{
+    background:rgba(255,255,255,0.06);
+    border-radius:10px;
+    padding:16px;
+  }
+  .breakdown .col-title{font-size:12px;color:var(--stone);margin-bottom:10px;font-weight:600;letter-spacing:0.03em;}
+  .breakdown .line{
+    display:flex;justify-content:space-between;gap:8px;
+    font-size:12.5px;color:#B9C2BB;padding:3px 0;
+  }
+  .breakdown .line.total{
+    border-top:1px solid rgba(255,255,255,0.15);
+    margin-top:6px;padding-top:8px;
+    font-weight:600;color:#fff;font-size:13.5px;
+  }
+  .breakdown .line.net{color:var(--gap-accent-light);font-weight:600;font-size:14px;}
+  footer{
+    margin-top:28px;
+    font-size:12.5px;
+    color:#7A8279;
+    border-top:1px solid var(--stone);
+    padding-top:18px;
+  }
+  footer strong{color:var(--ink);}
+  footer p{margin:0 0 8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Israeli tech contractors — 2026 rates</p>
+  <h1>Your equity isn't taxed the way you think it is</h1>
+  <p class="lede">If a client grants you options as a contractor, section 3(i) applies — not section 102. Enter your numbers and see the actual gap, using the real 2026 brackets and the section 121B surtax rules.</p>
+
+  <div class="card">
+    <h2>Your numbers this tax year</h2>
+    <div class="field">
+      <label for="gain">Gain at exercise / sale on this grant
+        <span class="hint">₪, before tax</span>
+      </label>
+      <input type="text" id="gain" inputmode="numeric" value="400,000">
+    </div>
+    <div class="field">
+      <label for="ofi">Other salary or business income this year
+        <span class="hint">Not including this grant — used to find your marginal bracket</span>
+      </label>
+      <input type="text" id="ofi" inputmode="numeric" value="450,000">
+    </div>
+    <div class="field">
+      <label for="cap">Other capital-source income this year
+        <span class="hint">Dividends, interest, other capital gains — not including this grant</span>
+      </label>
+      <input type="text" id="cap" inputmode="numeric" value="0">
+    </div>
+  </div>
+
+  <div class="result">
+    <div class="gap-label">What being a contractor costs you on this grant</div>
+    <div class="gap-number" id="gapNumber">₪0</div>
+    <div class="gap-sub">Extra tax paid under section 3(i) vs. section 102 for the identical gain</div>
+    <div class="breakdown">
+      <div class="col">
+        <div class="col-title">AS AN EMPLOYEE · SECTION 102</div>
+        <div class="line total"><span>Total tax</span><span id="e_tax">—</span></div>
+        <div class="line net"><span>Net proceeds</span><span id="e_net">—</span></div>
+      </div>
+      <div class="col">
+        <div class="col-title">AS A CONTRACTOR · SECTION 3(i)</div>
+        <div class="line total"><span>Total tax</span><span id="c_tax">—</span></div>
+        <div class="line net"><span>Net proceeds</span><span id="c_net">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Includes 2026 brackets and surtax. General estimate only — not personal advice. Talk to a licensed tax advisor before relying on this for a real decision.</p>
+    <p>© 2026 Lior Gal. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+  const gainInput = document.getElementById('gain');
+  const ofiInput = document.getElementById('ofi');
+  const capInput = document.getElementById('cap');
+
+  const THRESHOLD = 721560;
+
+  // 2026 personal-effort income brackets (annual, ₪) — top bracket already includes the 3% surtax
+  const PE_BRACKETS = [
+    [84120, 0.10],
+    [120720, 0.14],
+    [228000, 0.20],
+    [301200, 0.31],
+    [560280, 0.35],
+    [721560, 0.47],
+    [Infinity, 0.50]
+  ];
+
+  function parseNum(str){
+    const n = parseFloat(String(str).replace(/[^0-9.]/g,''));
+    return isNaN(n) ? 0 : n;
+  }
+  function fmt(n){
+    const sign = n < 0 ? '-' : '';
+    return sign + '₪' + Math.round(Math.abs(n)).toLocaleString('en-US');
+  }
+  function progressiveTax(income){
+    let tax = 0, prevCap = 0;
+    for (const [cap, rate] of PE_BRACKETS){
+      if (income > prevCap){
+        const slice = Math.min(income, cap) - prevCap;
+        tax += slice * rate;
+        prevCap = cap;
+      } else break;
+    }
+    return tax;
+  }
+
+  function recalc(){
+    const gain = parseNum(gainInput.value);
+    const ofi = parseNum(ofiInput.value);
+    const cap = parseNum(capInput.value);
+
+    // --- Employee / section 102 track ---
+    const baseTax102 = gain * 0.25;
+
+    const totalOther = ofi + cap;
+    const totalWithGain = totalOther + gain;
+    const globalBase = Math.max(0, totalWithGain - THRESHOLD) - Math.max(0, totalOther - THRESHOLD);
+    const globalSurtax = globalBase * 0.03;
+
+    const capWithGain = cap + gain; // under 102, the gain itself is capital-source
+    const passiveBase = Math.max(0, capWithGain - THRESHOLD) - Math.max(0, cap - THRESHOLD);
+    const passiveSurtax = passiveBase * 0.02;
+
+    const totalTax102 = baseTax102 + globalSurtax + passiveSurtax;
+    const net102 = gain - totalTax102;
+
+    // --- Contractor / section 3(i) track ---
+    const taxAtOFI = progressiveTax(ofi);
+    const taxAtOFIPlusGain = progressiveTax(ofi + gain);
+    const bracketTax = taxAtOFIPlusGain - taxAtOFI;
+    const net3i = gain - bracketTax;
+
+    const gapAmount = Math.max(0, bracketTax - totalTax102);
+
+    document.getElementById('gapNumber').textContent = fmt(gapAmount);
+
+    document.getElementById('e_tax').textContent = fmt(totalTax102);
+    document.getElementById('e_net').textContent = fmt(net102);
+
+    document.getElementById('c_tax').textContent = fmt(bracketTax);
+    document.getElementById('c_net').textContent = fmt(net3i);
+  }
+
+  [gainInput, ofiInput, capInput].forEach(inp => {
+    inp.addEventListener('input', recalc);
+    inp.addEventListener('blur', () => {
+      const n = parseNum(inp.value);
+      inp.value = n.toLocaleString('en-US');
+    });
+  });
+
+  recalc();
+</script>
+</body>
+</html>
